@@ -70,6 +70,7 @@ MODEL_SPECIFIC_PROFILE_FIELDS = (
     "qwen35_ane_prefill_attn_q_gate",
     "a8_prefill_enabled",
     "a8_prefill_min_tokens",
+    "arrays_cache_block_size",
     "moe_expert_offload_enabled",
     "moe_expert_offload_resident_fraction",
     "dflash_enabled",

@@ -613,6 +613,26 @@ async def test_oq_a8_alone_is_persisted():
 
 
 @pytest.mark.asyncio
+async def test_arrays_cache_block_size_is_set_and_cleared():
+    pool, _ = _failed_pool()
+    settings = ModelSettings()
+
+    for value in (8192, None):
+        await _update_settings(
+            pool,
+            settings,
+            admin_routes.ModelSettingsRequest(arrays_cache_block_size=value),
+        )
+        assert settings.arrays_cache_block_size == value
+
+
+@pytest.mark.parametrize("config_type,expected", [("inkling2", True), ("llama", False)])
+def test_model_options_report_arrays_cache_block_support(config_type, expected):
+    options = admin_routes._model_options({"config_model_type": config_type}, None)
+    assert options["arrays_cache_block_supported"] is expected
+
+
+@pytest.mark.asyncio
 async def test_oq_a8_is_accepted_for_qwen4_exp_and_keeps_min_tokens():
     """Qwen3.8-Flash-Next shares the existing A8 setting (routed experts)."""
     pool, entry = _failed_pool()

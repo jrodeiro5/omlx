@@ -537,6 +537,8 @@ class ModelSettingsRequest(BaseModel):
     # A8 prefill (Qwen3.5/3.6/3.8, Qwen3.8 Flash-Next, DeepSeek V4.1, MiniMax M3)
     a8_prefill_enabled: bool | None = None
     a8_prefill_min_tokens: int | None = None
+    # Prefix-cache block for ArraysCache hybrids
+    arrays_cache_block_size: Literal[4096, 8192, 16384] | None = None
     # MoE expert offload (stream non-resident experts from the checkpoint)
     moe_expert_offload_enabled: bool | None = None
     moe_expert_offload_resident_fraction: float | None = None
@@ -2598,6 +2600,7 @@ def _model_options(model_info: dict, settings) -> dict:
             and _oq_a8_model_supported(model_type)
             and _oq_a8_kernels_available()
         ),
+        "arrays_cache_block_supported": model_type in INKLING2_MODEL_TYPES,
         "gpu_power_limit_supported": gpu_power.gpu_power_cap_supported(),
     }
 
@@ -3624,6 +3627,8 @@ async def update_model_settings(
                 detail="A8 prefill min tokens must be at least 1.",
             )
         current_settings.a8_prefill_min_tokens = int(value)
+    if "arrays_cache_block_size" in sent:
+        current_settings.arrays_cache_block_size = request.arrays_cache_block_size
     budget_error = _ane_prefill_budget_error(
         current_settings.to_dict(), entry.config_model_type
     )

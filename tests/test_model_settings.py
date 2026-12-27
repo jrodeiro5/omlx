@@ -1249,3 +1249,14 @@ def test_oq_a8_is_a_model_specific_profile_field():
     for name in ("a8_prefill_enabled", "a8_prefill_min_tokens"):
         assert name in MODEL_SPECIFIC_PROFILE_FIELDS
         assert name not in UNIVERSAL_FIELDS_SET
+
+
+def test_arrays_cache_block_size_round_trips():
+    settings = ModelSettings(arrays_cache_block_size=8192)
+    assert ModelSettings.from_dict(settings.to_dict()).arrays_cache_block_size == 8192
+
+
+@pytest.mark.parametrize("value", [0, 2048, 5000])
+def test_arrays_cache_block_size_rejects_other_values(value):
+    with pytest.raises(ValueError, match="arrays_cache_block_size"):
+        ModelSettings(arrays_cache_block_size=value)

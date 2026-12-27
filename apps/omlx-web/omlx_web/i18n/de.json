@@ -1521,6 +1521,8 @@
   "modal.model_settings.moe_expert_offload_resident_range_error": "Geben Sie eine Zahl von 5 bis 95 ein.",
   "modal.model_settings.moe_expert_offload_fit": "An Arbeitsspeicher anpassen: {percent}% im Arbeitsspeicher (~{size}) lassen etwa {reserve} für Prompts frei",
   "modal.model_settings.moe_expert_offload_no_fit": "Selbst bei 5% im Arbeitsspeicher bleiben unter dem Speicherlimit dieses Macs weniger als {reserve} für Prompts.",
+  "modal.model_settings.arrays_cache_block_size": "Prefix Cache Block (tokens)",
+  "modal.model_settings.arrays_cache_block_size_hint": "Each cached block stores a full state snapshot, so larger blocks keep longer prompts in the same cache. A prompt that changes midway reuses less. Existing cached blocks go unused after a change.",
   "modal.model_settings.lightning_mtp": "Lightning MTP",
   "modal.model_settings.lightning_mtp_hint": "Erzeugt mithilfe des integrierten MTP-Kopfs des Modells mehrere Token-Vorschläge pro Schritt.",
   "modal.model_settings.mtp_depth": "Adaptive maximale Tiefe",

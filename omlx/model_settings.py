@@ -481,6 +481,11 @@ class ModelSettings:
             projection, MTP draft head and LM head stay on A16.
             Mutually exclusive with qwen35_ane_prefill_enabled.
         a8_prefill_min_tokens: Shortest sequence routed to the kernels.
+        arrays_cache_block_size: Minimum prefix-cache block in tokens for
+            hybrid models whose blocks each carry a full state snapshot
+            (ArraysCache). Larger blocks keep longer prefixes in the same
+            cache; reuse gets coarser. None = 2048 or the prefill step.
+            Requires reload.
         moe_expert_offload_enabled: Stream MoE expert weights from the
             checkpoint on demand instead of keeping them all resident (fits
             models larger than memory; costs decode speed). Requires reload.
@@ -647,6 +652,8 @@ class ModelSettings:
     a8_prefill_enabled: Optional[bool] = None
     a8_prefill_min_tokens: int = 128
 
+    arrays_cache_block_size: int | None = None  # 4096, 8192 or 16384
+
     # MoE expert offload (stream non-resident experts from the checkpoint)
     moe_expert_offload_enabled: bool = False
     moe_expert_offload_resident_fraction: float = 0.25  # 0 < fraction <= 1
@@ -747,6 +754,8 @@ class ModelSettings:
             self.dflash_verify_mode = "adaptive"
         if a8_prefill_on(self) and self.a8_prefill_min_tokens < 1:
             raise ValueError("a8_prefill_min_tokens must be at least 1")
+        if self.arrays_cache_block_size not in (None, 4096, 8192, 16384):
+            raise ValueError("arrays_cache_block_size must be 4096, 8192 or 16384")
         # Both accelerate the same Qwen3.5 prefill projections by wrapping
         # Qwen3_5MLP.__call__, so enabling both leaves whichever patched last
         # in charge and the other silently inert -- with different numerics

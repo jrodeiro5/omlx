@@ -940,6 +940,19 @@
                             </div>
                         </template>
 
+                        <label class="{{ ms_row }}" x-show="selectedModel?.arrays_cache_block_supported" x-cloak>
+                            <span class="min-w-0">
+                                <span class="block {{ ms_row_label }}">{{ t('modal.model_settings.arrays_cache_block_size') }}</span>
+                                <span class="{{ ms_row_hint }}">{{ t('modal.model_settings.arrays_cache_block_size_hint') }}</span>
+                            </span>
+                            <select x-model="modelSettings.arrays_cache_block_size" class="{{ ms_field_short }}">
+                                <option value="">{{ t('modal.model_settings.placeholder_default') }}</option>
+                                <option value="4096">4096</option>
+                                <option value="8192">8192</option>
+                                <option value="16384">16384</option>
+                            </select>
+                        </label>
+
                         <!-- KV Cache Compression -->
                         <div class="px-4 py-3.5 space-y-3">
                             <div class="flex items-start justify-between gap-3">

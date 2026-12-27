@@ -796,6 +796,10 @@ class BatchedEngine(BaseEngine):
             else SchedulerConfig()
         )
         scheduler_config.moe_offload_active = bool(moe_offload_wrapped)
+        if self._model_settings is not None:
+            scheduler_config.arrays_cache_block_size = (
+                self._model_settings.arrays_cache_block_size
+            )
         signature = getattr(self._model, "_omlx_k2_ane_signature", None)
         if signature:
             scheduler_config.model_name = (

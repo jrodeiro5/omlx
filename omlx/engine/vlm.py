@@ -2819,6 +2819,10 @@ class VLMBatchedEngine(BaseEngine):
             else SchedulerConfig()
         )
         scheduler_config.moe_offload_active = bool(moe_offload_wrapped)
+        if self._model_settings is not None:
+            scheduler_config.arrays_cache_block_size = (
+                self._model_settings.arrays_cache_block_size
+            )
 
         engine_config = EngineConfig(
             model_name=self._model_name,

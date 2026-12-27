@@ -113,6 +113,31 @@ for (const supported of [true, false]) {
     assert result.returncode == 0, result.stderr
 
 
+def test_arrays_cache_block_size_round_trips_through_the_modal():
+    node = shutil.which("node")
+    if node is None:
+        pytest.skip("Node.js is required to exercise dashboard state")
+    script = (
+        """
+const assert = require('node:assert/strict');
+globalThis.localStorage = {getItem: () => null};
+globalThis.window = {t: key => key};
+"""
+        + _dashboard_script()
+        + """
+const app = dashboard();
+app.selectedModel = {arrays_cache_block_supported: true};
+for (const value of [8192, null]) {
+    const state = app.buildModelSettingsState(app.selectedModel, {arrays_cache_block_size: value});
+    assert.equal(state.arrays_cache_block_size, value ? '8192' : '');
+    assert.equal(app.buildModelSettingsPayload(state).arrays_cache_block_size, value);
+}
+"""
+    )
+    result = subprocess.run([node], input=script, capture_output=True, text=True)
+    assert result.returncode == 0, result.stderr
+
+
 def test_reasoning_effort_has_presets_and_custom_input():
     """Common strings stay convenient while model-specific values remain usable."""
     html = _model_settings_template()

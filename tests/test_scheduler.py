@@ -4913,6 +4913,30 @@ class TestSchedulerArraysCacheBlockAlignment:
         finally:
             scheduler.shutdown()
 
+    @pytest.mark.parametrize(
+        "setting,step,expected",
+        [(None, 2048, 2048), (8192, 2048, 8192), (4096, 8192, 8192)],
+    )
+    def test_arrays_cache_block_size_raises_the_block_not_the_prefill_step(
+        self, mock_tokenizer, tmp_path, setting, step, expected
+    ):
+        model = self._hybrid_model("inkling2")
+        model.make_cache = lambda: [CacheList(KVCache(), ArraysCache(2))]
+        scheduler = Scheduler(
+            model=model,
+            tokenizer=mock_tokenizer,
+            config=SchedulerConfig(
+                paged_ssd_cache_dir=str(tmp_path),
+                prefill_step_size=step,
+                arrays_cache_block_size=setting,
+            ),
+        )
+        try:
+            assert scheduler.config.paged_cache_block_size == expected
+            assert scheduler._prefill_step_size_for_progress(0, 32768) == step
+        finally:
+            scheduler.shutdown()
+
     def test_plain_kv_cache_is_not_arrays_cache(self):
         assert not Scheduler._cache_tree_has_arrays_cache(KVCache())
 

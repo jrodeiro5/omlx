@@ -1468,6 +1468,8 @@ class EnginePool:
         if oq_a8_active:
             add("a8_prefill_min_tokens", data.get("a8_prefill_min_tokens", 128))
 
+        add("arrays_cache_block_size", data.get("arrays_cache_block_size"))
+
         ane_active = bool(data.get("qwen35_ane_prefill_enabled", False))
         model_type = entry.config_model_type if entry else None
         backend = ane_prefill_backend(model_type)

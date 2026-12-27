@@ -54,6 +54,7 @@
         'moe_expert_offload_resident_fraction',
         'a8_prefill_enabled',
         'a8_prefill_min_tokens',
+        'arrays_cache_block_size',
         'specprefill_enabled',
         'specprefill_draft_model',
         'specprefill_keep_pct',
@@ -346,6 +347,7 @@
                 qwen35_ane_prefill_cpu_shared_resource: true,
                 moe_expert_offload_enabled: false,
                 moe_expert_offload_resident_fraction: 0.25,
+                arrays_cache_block_size: '',
                 a8_prefill_enabled: false,
                 a8_prefill_min_tokens: 128,
                 external_engine: '',
@@ -2383,6 +2385,7 @@
                     moe_expert_offload_resident_fraction: s.moe_expert_offload_resident_fraction ?? 0.25,
                     moe_expert_offload_resident_percent: Number(((s.moe_expert_offload_resident_fraction ?? 0.25) * 100).toPrecision(15)),
                     moe_expert_offload_resident_touched: false,
+                    arrays_cache_block_size: s.arrays_cache_block_size ? String(s.arrays_cache_block_size) : '',
                     moe_offload_allows_mtp: model?.moe_offload_allows_mtp === true,
                     a8_prefill_enabled: s.a8_prefill_enabled || false,
                     a8_prefill_min_tokens: s.a8_prefill_min_tokens ?? 128,
@@ -3730,6 +3733,7 @@
                         : 4,
                     moe_expert_offload_enabled: !isDiffusion && this.selectedModel?.moe_expert_offload_supported === true && !!ms.moe_expert_offload_enabled,
                     moe_expert_offload_resident_fraction: ms.moe_expert_offload_resident_fraction ?? 0.25,
+                    arrays_cache_block_size: parseInt(ms.arrays_cache_block_size) || null,
                     qwen35_ane_prefill_enabled: !!ms.qwen35_ane_prefill_enabled,
                     // Validation only runs when the feature is enabled, so a
                     // blank numeric input must fall back to the server default
@@ -3850,6 +3854,7 @@
                         turboquant_kv_enabled: false,
                         turboquant_kv_scheme: 'turboquant',
                         turboquant_kv_bits: 4,
+                        arrays_cache_block_size: null,
                         qwen35_ane_prefill_enabled: false,
                         qwen35_ane_prefill_sequence_length: 2048,
                         qwen35_ane_prefill_tail_padding_min_tokens: 0,
@@ -4188,6 +4193,7 @@
                         this.modelSettings.turboquant_kv_enabled = false;
                         this.modelSettings.turboquant_kv_scheme = 'turboquant';
                         this.modelSettings.turboquant_kv_bits = 4;
+                        this.modelSettings.arrays_cache_block_size = '';
                         this.modelSettings.qwen35_ane_prefill_enabled = false;
                         this.modelSettings.qwen35_ane_prefill_sequence_length = 2048;
                         this.modelSettings.qwen35_ane_prefill_tail_padding_min_tokens = 0;

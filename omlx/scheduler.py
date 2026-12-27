@@ -2322,6 +2322,9 @@ class SchedulerConfig:
     adaptive_decode_share: bool = True
     # Set by the engine when MoE expert offload wrapped the model.
     moe_offload_active: bool = False
+    # Minimum paged-cache block for ArraysCache models, from the per-model
+    # setting of the same name (None = the scheduler default).
+    arrays_cache_block_size: int | None = None
 
     # Paged cache settings (internal defaults)
     paged_cache_block_size: int = 256  # Tokens per block
@@ -3867,6 +3870,7 @@ class Scheduler:
                 self._qwen35_prefill_floor,
                 self._qwen4_wide_prefill_step,
                 self._mistral_offload_step if self.config.prefill_speed_priority else 0,
+                self.config.arrays_cache_block_size or 0,
             ),
         )
         self._mistral_offload_step = min(self._mistral_offload_step, block_size)

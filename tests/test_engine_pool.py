@@ -2305,6 +2305,15 @@ class TestEnginePoolAsync:
         assert sig(True) == sig(True)
         assert sig(False) == sig(False)
 
+    def test_arrays_cache_block_size_reloads_the_engine(self, pool_with_mock_engines):
+        """The scheduler reads the block size once, when the engine is built."""
+        from omlx.model_settings import ModelSettings
+
+        sig = pool_with_mock_engines._engine_runtime_signature
+        assert sig("model-a", ModelSettings()) != sig(
+            "model-a", ModelSettings(arrays_cache_block_size=8192)
+        )
+
     def test_oq_a8_tuning_is_ignored_while_disabled(self, pool_with_mock_engines):
         """A stale floor on a disabled feature must not split the engine."""
         from omlx.model_settings import ModelSettings
